@@ -1,6 +1,6 @@
 web/veri/il/
 web/*.mp4
-veri/
+/veri/
 model/*.joblib
 model/egit.log
 __pycache__/

@@ -1,0 +1,1541 @@
+{
+"35_Izmir": {
+"il": "35_Izmir",
+"hucre": 6443,
+"olcum": 0,
+"yol": 58858,
+"merkez": [
+27.1417,
+38.389
+],
+"kutu": [
+26.23,
+37.818,
+28.493,
+39.361
+],
+"boyut_kb": 3596,
+"hafta_ici_18_ort": 0.101,
+"hafta_ici_04_ort": 0.028
+},
+"06_Ankara": {
+"il": "06_Ankara",
+"hucre": 7781,
+"olcum": 0,
+"yol": 68783,
+"merkez": [
+32.8766,
+39.9161
+],
+"kutu": [
+30.833,
+38.647,
+33.953,
+40.68
+],
+"boyut_kb": 4243,
+"hafta_ici_18_ort": 0.101,
+"hafta_ici_04_ort": 0.03
+},
+"01_Adana": {
+"il": "01_Adana",
+"hucre": 3870,
+"olcum": 0,
+"yol": 28786,
+"merkez": [
+35.3046,
+36.9992
+],
+"kutu": [
+34.788,
+36.56,
+36.403,
+38.378
+],
+"boyut_kb": 1916,
+"hafta_ici_18_ort": 0.092,
+"hafta_ici_04_ort": 0.03
+},
+"02_Adiyaman": {
+"il": "02_Adiyaman",
+"hucre": 2696,
+"olcum": 0,
+"yol": 10545,
+"merkez": [
+38.2709,
+37.7682
+],
+"kutu": [
+37.381,
+37.439,
+39.249,
+38.197
+],
+"boyut_kb": 1001,
+"hafta_ici_18_ort": 0.08,
+"hafta_ici_04_ort": 0.031
+},
+"03_Afyonkarahisar": {
+"il": "03_Afyonkarahisar",
+"hucre": 3550,
+"olcum": 0,
+"yol": 17936,
+"merkez": [
+30.5585,
+38.757
+],
+"kutu": [
+29.691,
+37.801,
+31.723,
+39.262
+],
+"boyut_kb": 1414,
+"hafta_ici_18_ort": 0.08,
+"hafta_ici_04_ort": 0.03
+},
+"04_Agri": {
+"il": "04_Agri",
+"hucre": 2193,
+"olcum": 0,
+"yol": 6240,
+"merkez": [
+43.0499,
+39.7183
+],
+"kutu": [
+42.303,
+38.96,
+44.401,
+39.993
+],
+"boyut_kb": 732,
+"hafta_ici_18_ort": 0.07,
+"hafta_ici_04_ort": 0.032
+},
+"05_Amasya": {
+"il": "05_Amasya",
+"hucre": 1872,
+"olcum": 0,
+"yol": 8398,
+"merkez": [
+35.8319,
+40.6577
+],
+"kutu": [
+34.997,
+40.262,
+36.491,
+41.048
+],
+"boyut_kb": 739,
+"hafta_ici_18_ort": 0.077,
+"hafta_ici_04_ort": 0.029
+},
+"07_Antalya": {
+"il": "07_Antalya",
+"hucre": 6146,
+"olcum": 0,
+"yol": 40929,
+"merkez": [
+30.7013,
+36.9113
+],
+"kutu": [
+29.317,
+36.104,
+32.591,
+37.422
+],
+"boyut_kb": 2898,
+"hafta_ici_18_ort": 0.118,
+"hafta_ici_04_ort": 0.026
+},
+"08_Artvin": {
+"il": "08_Artvin",
+"hucre": 1395,
+"olcum": 0,
+"yol": 4017,
+"merkez": [
+41.3251,
+41.3168
+],
+"kutu": [
+41.237,
+40.603,
+42.556,
+41.52
+],
+"boyut_kb": 525,
+"hafta_ici_18_ort": 0.069,
+"hafta_ici_04_ort": 0.028
+},
+"09_Aydin": {
+"il": "09_Aydin",
+"hucre": 3322,
+"olcum": 0,
+"yol": 20634,
+"merkez": [
+27.8339,
+37.8452
+],
+"kutu": [
+27.12,
+37.34,
+28.856,
+38.114
+],
+"boyut_kb": 1526,
+"hafta_ici_18_ort": 0.082,
+"hafta_ici_04_ort": 0.03
+},
+"10_Balikesir": {
+"il": "10_Balikesir",
+"hucre": 5756,
+"olcum": 0,
+"yol": 29702,
+"merkez": [
+27.8888,
+39.6414
+],
+"kutu": [
+26.625,
+39.07,
+28.976,
+40.658
+],
+"boyut_kb": 2430,
+"hafta_ici_18_ort": 0.078,
+"hafta_ici_04_ort": 0.027
+},
+"11_Bilecik": {
+"il": "11_Bilecik",
+"hucre": 1578,
+"olcum": 0,
+"yol": 5524,
+"merkez": [
+30.0531,
+39.8996
+],
+"kutu": [
+29.724,
+39.669,
+30.646,
+40.526
+],
+"boyut_kb": 577,
+"hafta_ici_18_ort": 0.073,
+"hafta_ici_04_ort": 0.033
+},
+"12_Bingol": {
+"il": "12_Bingol",
+"hucre": 1598,
+"olcum": 0,
+"yol": 4148,
+"merkez": [
+40.5121,
+38.8889
+],
+"kutu": [
+39.952,
+38.515,
+41.281,
+39.493
+],
+"boyut_kb": 568,
+"hafta_ici_18_ort": 0.073,
+"hafta_ici_04_ort": 0.031
+},
+"13_Bitlis": {
+"il": "13_Bitlis",
+"hucre": 1242,
+"olcum": 0,
+"yol": 4038,
+"merkez": [
+42.2919,
+38.5098
+],
+"kutu": [
+41.578,
+37.988,
+43.127,
+39.109
+],
+"boyut_kb": 457,
+"hafta_ici_18_ort": 0.073,
+"hafta_ici_04_ort": 0.033
+},
+"14_Bolu": {
+"il": "14_Bolu",
+"hucre": 2840,
+"olcum": 0,
+"yol": 11476,
+"merkez": [
+31.6022,
+40.7346
+],
+"kutu": [
+30.58,
+40.147,
+32.536,
+41.015
+],
+"boyut_kb": 1111,
+"hafta_ici_18_ort": 0.073,
+"hafta_ici_04_ort": 0.03
+},
+"15_Burdur": {
+"il": "15_Burdur",
+"hucre": 1563,
+"olcum": 0,
+"yol": 6648,
+"merkez": [
+30.2728,
+37.7298
+],
+"kutu": [
+29.361,
+36.884,
+30.833,
+37.845
+],
+"boyut_kb": 595,
+"hafta_ici_18_ort": 0.084,
+"hafta_ici_04_ort": 0.03
+},
+"16_Bursa": {
+"il": "16_Bursa",
+"hucre": 4853,
+"olcum": 0,
+"yol": 40695,
+"merkez": [
+29.0863,
+40.2017
+],
+"kutu": [
+28.087,
+39.597,
+29.877,
+40.614
+],
+"boyut_kb": 2590,
+"hafta_ici_18_ort": 0.091,
+"hafta_ici_04_ort": 0.025
+},
+"17_Canakkale": {
+"il": "17_Canakkale",
+"hucre": 4390,
+"olcum": 0,
+"yol": 17652,
+"merkez": [
+26.4386,
+40.1358
+],
+"kutu": [
+25.681,
+39.466,
+27.526,
+40.74
+],
+"boyut_kb": 1672,
+"hafta_ici_18_ort": 0.07,
+"hafta_ici_04_ort": 0.028
+},
+"18_Cankiri": {
+"il": "18_Cankiri",
+"hucre": 1806,
+"olcum": 0,
+"yol": 5562,
+"merkez": [
+33.6346,
+40.6027
+],
+"kutu": [
+32.668,
+40.268,
+34.129,
+41.064
+],
+"boyut_kb": 632,
+"hafta_ici_18_ort": 0.072,
+"hafta_ici_04_ort": 0.033
+},
+"19_Corum": {
+"il": "19_Corum",
+"hucre": 3757,
+"olcum": 0,
+"yol": 12936,
+"merkez": [
+34.964,
+40.5533
+],
+"kutu": [
+34.019,
+39.955,
+35.513,
+41.339
+],
+"boyut_kb": 1381,
+"hafta_ici_18_ort": 0.075,
+"hafta_ici_04_ort": 0.031
+},
+"20_Denizli": {
+"il": "20_Denizli",
+"hucre": 3615,
+"olcum": 0,
+"yol": 22655,
+"merkez": [
+29.0863,
+37.7737
+],
+"kutu": [
+28.581,
+36.922,
+30.086,
+38.46
+],
+"boyut_kb": 1639,
+"hafta_ici_18_ort": 0.086,
+"hafta_ici_04_ort": 0.029
+},
+"21_Diyarbakir": {
+"il": "21_Diyarbakir",
+"hucre": 5453,
+"olcum": 0,
+"yol": 21619,
+"merkez": [
+40.2045,
+37.933
+],
+"kutu": [
+39.128,
+37.527,
+41.303,
+38.653
+],
+"boyut_kb": 1987,
+"hafta_ici_18_ort": 0.078,
+"hafta_ici_04_ort": 0.032
+},
+"22_Edirne": {
+"il": "22_Edirne",
+"hucre": 2937,
+"olcum": 0,
+"yol": 12581,
+"merkez": [
+26.5594,
+41.6684
+],
+"kutu": [
+26.065,
+40.592,
+27.032,
+41.976
+],
+"boyut_kb": 1073,
+"hafta_ici_18_ort": 0.071,
+"hafta_ici_04_ort": 0.029
+},
+"23_Elazig": {
+"il": "23_Elazig",
+"hucre": 3142,
+"olcum": 0,
+"yol": 11466,
+"merkez": [
+39.2267,
+38.6636
+],
+"kutu": [
+38.392,
+38.279,
+40.303,
+39.18
+],
+"boyut_kb": 1184,
+"hafta_ici_18_ort": 0.076,
+"hafta_ici_04_ort": 0.033
+},
+"24_Erzincan": {
+"il": "24_Erzincan",
+"hucre": 2389,
+"olcum": 0,
+"yol": 7001,
+"merkez": [
+39.4794,
+39.7513
+],
+"kutu": [
+38.315,
+39.026,
+40.666,
+40.081
+],
+"boyut_kb": 864,
+"hafta_ici_18_ort": 0.074,
+"hafta_ici_04_ort": 0.035
+},
+"25_Erzurum": {
+"il": "25_Erzurum",
+"hucre": 4110,
+"olcum": 0,
+"yol": 12379,
+"merkez": [
+41.2592,
+39.9051
+],
+"kutu": [
+40.303,
+39.169,
+42.589,
+40.949
+],
+"boyut_kb": 1506,
+"hafta_ici_18_ort": 0.075,
+"hafta_ici_04_ort": 0.032
+},
+"26_Eskisehir": {
+"il": "26_Eskisehir",
+"hucre": 2883,
+"olcum": 0,
+"yol": 13498,
+"merkez": [
+30.5365,
+39.7733
+],
+"kutu": [
+30.009,
+39.07,
+31.998,
+40.169
+],
+"boyut_kb": 1127,
+"hafta_ici_18_ort": 0.085,
+"hafta_ici_04_ort": 0.033
+},
+"27_Gaziantep": {
+"il": "27_Gaziantep",
+"hucre": 3945,
+"olcum": 0,
+"yol": 26806,
+"merkez": [
+37.381,
+37.0706
+],
+"kutu": [
+36.513,
+36.708,
+38.04,
+37.598
+],
+"boyut_kb": 1789,
+"hafta_ici_18_ort": 0.086,
+"hafta_ici_04_ort": 0.028
+},
+"28_Giresun": {
+"il": "28_Giresun",
+"hucre": 2400,
+"olcum": 0,
+"yol": 8256,
+"merkez": [
+38.4027,
+40.8994
+],
+"kutu": [
+37.996,
+40.092,
+39.194,
+41.075
+],
+"boyut_kb": 913,
+"hafta_ici_18_ort": 0.072,
+"hafta_ici_04_ort": 0.028
+},
+"29_Gumushane": {
+"il": "29_Gumushane",
+"hucre": 1641,
+"olcum": 0,
+"yol": 4678,
+"merkez": [
+39.4244,
+40.1248
+],
+"kutu": [
+38.831,
+39.85,
+40.117,
+40.779
+],
+"boyut_kb": 582,
+"hafta_ici_18_ort": 0.068,
+"hafta_ici_04_ort": 0.032
+},
+"30_Hakkari": {
+"il": "30_Hakkari",
+"hucre": 894,
+"olcum": 0,
+"yol": 2554,
+"merkez": [
+44.2694,
+37.5595
+],
+"kutu": [
+43.314,
+37.005,
+44.764,
+37.779
+],
+"boyut_kb": 325,
+"hafta_ici_18_ort": 0.079,
+"hafta_ici_04_ort": 0.03
+},
+"31_Hatay": {
+"il": "31_Hatay",
+"hucre": 3095,
+"olcum": 0,
+"yol": 21293,
+"merkez": [
+36.1615,
+36.2137
+],
+"kutu": [
+35.788,
+35.868,
+36.678,
+37.038
+],
+"boyut_kb": 1428,
+"hafta_ici_18_ort": 0.087,
+"hafta_ici_04_ort": 0.027
+},
+"32_Isparta": {
+"il": "32_Isparta",
+"hucre": 1672,
+"olcum": 0,
+"yol": 9409,
+"merkez": [
+30.5475,
+37.7737
+],
+"kutu": [
+30.174,
+37.411,
+31.503,
+38.488
+],
+"boyut_kb": 709,
+"hafta_ici_18_ort": 0.084,
+"hafta_ici_04_ort": 0.029
+},
+"33_Mersin": {
+"il": "33_Mersin",
+"hucre": 4664,
+"olcum": 0,
+"yol": 27801,
+"merkez": [
+34.6124,
+36.8124
+],
+"kutu": [
+32.547,
+36.032,
+35.151,
+37.329
+],
+"boyut_kb": 2101,
+"hafta_ici_18_ort": 0.091,
+"hafta_ici_04_ort": 0.03
+},
+"34_Istanbul": {
+"il": "34_Istanbul",
+"hucre": 4833,
+"olcum": 2432,
+"yol": 72025,
+"merkez": [
+28.8776,
+40.9708
+],
+"kutu": [
+27.977,
+40.811,
+29.943,
+41.526
+],
+"boyut_kb": 3549,
+"hafta_ici_18_ort": 0.115,
+"hafta_ici_04_ort": 0.025
+},
+"36_Kars": {
+"il": "36_Kars",
+"hucre": 1500,
+"olcum": 0,
+"yol": 3808,
+"merkez": [
+43.1049,
+40.6027
+],
+"kutu": [
+42.204,
+39.96,
+43.742,
+41.075
+],
+"boyut_kb": 492,
+"hafta_ici_18_ort": 0.074,
+"hafta_ici_04_ort": 0.03
+},
+"37_Kastamonu": {
+"il": "37_Kastamonu",
+"hucre": 5304,
+"olcum": 0,
+"yol": 14528,
+"merkez": [
+33.7994,
+41.3937
+],
+"kutu": [
+32.756,
+40.861,
+34.59,
+42.014
+],
+"boyut_kb": 1876,
+"hafta_ici_18_ort": 0.072,
+"hafta_ici_04_ort": 0.031
+},
+"38_Kayseri": {
+"il": "38_Kayseri",
+"hucre": 4682,
+"olcum": 0,
+"yol": 26440,
+"merkez": [
+35.4803,
+38.7241
+],
+"kutu": [
+34.909,
+37.768,
+36.898,
+39.262
+],
+"boyut_kb": 1933,
+"hafta_ici_18_ort": 0.084,
+"hafta_ici_04_ort": 0.03
+},
+"39_Kirklareli": {
+"il": "39_Kirklareli",
+"hucre": 2518,
+"olcum": 0,
+"yol": 12457,
+"merkez": [
+27.3615,
+41.4047
+],
+"kutu": [
+26.867,
+41.229,
+28.098,
+42.08
+],
+"boyut_kb": 978,
+"hafta_ici_18_ort": 0.074,
+"hafta_ici_04_ort": 0.03
+},
+"40_Kirsehir": {
+"il": "40_Kirsehir",
+"hucre": 1510,
+"olcum": 0,
+"yol": 5885,
+"merkez": [
+34.162,
+39.1415
+],
+"kutu": [
+33.437,
+38.834,
+34.689,
+39.795
+],
+"boyut_kb": 539,
+"hafta_ici_18_ort": 0.079,
+"hafta_ici_04_ort": 0.032
+},
+"41_Kocaeli": {
+"il": "41_Kocaeli",
+"hucre": 2622,
+"olcum": 0,
+"yol": 28231,
+"merkez": [
+29.4049,
+40.8005
+],
+"kutu": [
+29.339,
+40.509,
+30.35,
+41.196
+],
+"boyut_kb": 1579,
+"hafta_ici_18_ort": 0.113,
+"hafta_ici_04_ort": 0.027
+},
+"42_Konya": {
+"il": "42_Konya",
+"hucre": 7800,
+"olcum": 0,
+"yol": 49716,
+"merkez": [
+32.4811,
+37.8616
+],
+"kutu": [
+31.306,
+36.752,
+34.393,
+39.317
+],
+"boyut_kb": 3484,
+"hafta_ici_18_ort": 0.088,
+"hafta_ici_04_ort": 0.031
+},
+"43_Kutahya": {
+"il": "43_Kutahya",
+"hucre": 3206,
+"olcum": 0,
+"yol": 12027,
+"merkez": [
+29.9872,
+39.4327
+],
+"kutu": [
+28.636,
+38.79,
+30.427,
+39.878
+],
+"boyut_kb": 1192,
+"hafta_ici_18_ort": 0.074,
+"hafta_ici_04_ort": 0.029
+},
+"44_Malatya": {
+"il": "44_Malatya",
+"hucre": 4117,
+"olcum": 0,
+"yol": 18698,
+"merkez": [
+38.3038,
+38.345
+],
+"kutu": [
+37.304,
+37.884,
+39.139,
+39.131
+],
+"boyut_kb": 1654,
+"hafta_ici_18_ort": 0.078,
+"hafta_ici_04_ort": 0.03
+},
+"45_Manisa": {
+"il": "45_Manisa",
+"hucre": 5262,
+"olcum": 0,
+"yol": 24576,
+"merkez": [
+27.8229,
+38.9273
+],
+"kutu": [
+27.153,
+38.125,
+29.086,
+39.4
+],
+"boyut_kb": 2133,
+"hafta_ici_18_ort": 0.082,
+"hafta_ici_04_ort": 0.031
+},
+"46_Kahramanmaras": {
+"il": "46_Kahramanmaras",
+"hucre": 4543,
+"olcum": 0,
+"yol": 21838,
+"merkez": [
+36.9305,
+37.576
+],
+"kutu": [
+36.238,
+37.219,
+37.678,
+38.554
+],
+"boyut_kb": 1823,
+"hafta_ici_18_ort": 0.082,
+"hafta_ici_04_ort": 0.031
+},
+"47_Mardin": {
+"il": "47_Mardin",
+"hucre": 2476,
+"olcum": 0,
+"yol": 9552,
+"merkez": [
+40.589,
+37.1915
+],
+"kutu": [
+39.93,
+36.933,
+41.863,
+37.697
+],
+"boyut_kb": 903,
+"hafta_ici_18_ort": 0.082,
+"hafta_ici_04_ort": 0.031
+},
+"48_Mugla": {
+"il": "48_Mugla",
+"hucre": 4132,
+"olcum": 0,
+"yol": 20910,
+"merkez": [
+29.1522,
+36.6367
+],
+"kutu": [
+27.241,
+36.324,
+29.767,
+37.576
+],
+"boyut_kb": 1724,
+"hafta_ici_18_ort": 0.088,
+"hafta_ici_04_ort": 0.028
+},
+"49_Mus": {
+"il": "49_Mus",
+"hucre": 1437,
+"olcum": 0,
+"yol": 3843,
+"merkez": [
+41.5118,
+38.7515
+],
+"kutu": [
+41.116,
+38.515,
+42.676,
+39.471
+],
+"boyut_kb": 485,
+"hafta_ici_18_ort": 0.073,
+"hafta_ici_04_ort": 0.03
+},
+"50_Nevsehir": {
+"il": "50_Nevsehir",
+"hucre": 1514,
+"olcum": 0,
+"yol": 7945,
+"merkez": [
+34.7223,
+38.6362
+],
+"kutu": [
+34.25,
+38.279,
+35.151,
+39.345
+],
+"boyut_kb": 604,
+"hafta_ici_18_ort": 0.078,
+"hafta_ici_04_ort": 0.027
+},
+"51_Nigde": {
+"il": "51_Nigde",
+"hucre": 1560,
+"olcum": 0,
+"yol": 8140,
+"merkez": [
+34.6783,
+37.977
+],
+"kutu": [
+34.008,
+37.444,
+35.217,
+38.427
+],
+"boyut_kb": 629,
+"hafta_ici_18_ort": 0.077,
+"hafta_ici_04_ort": 0.028
+},
+"52_Ordu": {
+"il": "52_Ordu",
+"hucre": 3466,
+"olcum": 0,
+"yol": 12896,
+"merkez": [
+37.9083,
+40.9598
+],
+"kutu": [
+36.7,
+40.361,
+38.117,
+41.147
+],
+"boyut_kb": 1329,
+"hafta_ici_18_ort": 0.074,
+"hafta_ici_04_ort": 0.029
+},
+"53_Rize": {
+"il": "53_Rize",
+"hucre": 1144,
+"olcum": 0,
+"yol": 5016,
+"merkez": [
+40.5231,
+41.0037
+],
+"kutu": [
+40.314,
+40.531,
+41.259,
+41.322
+],
+"boyut_kb": 461,
+"hafta_ici_18_ort": 0.084,
+"hafta_ici_04_ort": 0.025
+},
+"54_Sakarya": {
+"il": "54_Sakarya",
+"hucre": 3244,
+"olcum": 0,
+"yol": 23874,
+"merkez": [
+30.3937,
+40.7675
+],
+"kutu": [
+29.998,
+40.284,
+30.998,
+41.169
+],
+"boyut_kb": 1589,
+"hafta_ici_18_ort": 0.069,
+"hafta_ici_04_ort": 0.032
+},
+"55_Samsun": {
+"il": "55_Samsun",
+"hucre": 6133,
+"olcum": 0,
+"yol": 30582,
+"merkez": [
+36.3373,
+41.2839
+],
+"kutu": [
+34.964,
+40.872,
+37.172,
+41.723
+],
+"boyut_kb": 2536,
+"hafta_ici_18_ort": 0.078,
+"hafta_ici_04_ort": 0.032
+},
+"56_Siirt": {
+"il": "56_Siirt",
+"hucre": 1245,
+"olcum": 0,
+"yol": 3112,
+"merkez": [
+41.9293,
+37.9385
+],
+"kutu": [
+41.358,
+37.631,
+42.83,
+38.257
+],
+"boyut_kb": 440,
+"hafta_ici_18_ort": 0.068,
+"hafta_ici_04_ort": 0.035
+},
+"57_Sinop": {
+"il": "57_Sinop",
+"hucre": 2901,
+"olcum": 0,
+"yol": 9260,
+"merkez": [
+34.7662,
+41.4816
+],
+"kutu": [
+34.228,
+41.212,
+35.447,
+42.097
+],
+"boyut_kb": 1047,
+"hafta_ici_18_ort": 0.068,
+"hafta_ici_04_ort": 0.033
+},
+"58_Sivas": {
+"il": "58_Sivas",
+"hucre": 5679,
+"olcum": 0,
+"yol": 16175,
+"merkez": [
+37.0074,
+39.7513
+],
+"kutu": [
+35.898,
+38.576,
+38.765,
+40.487
+],
+"boyut_kb": 1984,
+"hafta_ici_18_ort": 0.076,
+"hafta_ici_04_ort": 0.038
+},
+"59_Tekirdag": {
+"il": "59_Tekirdag",
+"hucre": 2999,
+"olcum": 0,
+"yol": 22282,
+"merkez": [
+27.7899,
+41.1685
+],
+"kutu": [
+26.702,
+40.559,
+28.141,
+41.597
+],
+"boyut_kb": 1418,
+"hafta_ici_18_ort": 0.089,
+"hafta_ici_04_ort": 0.026
+},
+"60_Tokat": {
+"il": "60_Tokat",
+"hucre": 2891,
+"olcum": 0,
+"yol": 11427,
+"merkez": [
+36.0846,
+40.394
+],
+"kutu": [
+35.447,
+39.894,
+37.612,
+40.888
+],
+"boyut_kb": 1120,
+"hafta_ici_18_ort": 0.08,
+"hafta_ici_04_ort": 0.031
+},
+"61_Trabzon": {
+"il": "61_Trabzon",
+"hucre": 2695,
+"olcum": 0,
+"yol": 14698,
+"merkez": [
+39.7211,
+40.9818
+],
+"kutu": [
+39.15,
+40.509,
+40.468,
+41.108
+],
+"boyut_kb": 1200,
+"hafta_ici_18_ort": 0.084,
+"hafta_ici_04_ort": 0.028
+},
+"62_Tunceli": {
+"il": "62_Tunceli",
+"hucre": 1699,
+"olcum": 0,
+"yol": 3894,
+"merkez": [
+39.5453,
+39.0976
+],
+"kutu": [
+38.754,
+38.784,
+40.27,
+39.608
+],
+"boyut_kb": 566,
+"hafta_ici_18_ort": 0.068,
+"hafta_ici_04_ort": 0.035
+},
+"63_Sanliurfa": {
+"il": "63_Sanliurfa",
+"hucre": 6443,
+"olcum": 0,
+"yol": 23433,
+"merkez": [
+38.7982,
+37.1475
+],
+"kutu": [
+37.875,
+36.681,
+40.204,
+38.01
+],
+"boyut_kb": 2204,
+"hafta_ici_18_ort": 0.076,
+"hafta_ici_04_ort": 0.032
+},
+"64_Usak": {
+"il": "64_Usak",
+"hucre": 1896,
+"olcum": 0,
+"yol": 8364,
+"merkez": [
+29.4049,
+38.6636
+],
+"kutu": [
+28.757,
+38.219,
+30.196,
+38.905
+],
+"boyut_kb": 736,
+"hafta_ici_18_ort": 0.082,
+"hafta_ici_04_ort": 0.03
+},
+"65_Van": {
+"il": "65_Van",
+"hucre": 3091,
+"olcum": 0,
+"yol": 9670,
+"merkez": [
+43.3905,
+38.4988
+],
+"kutu": [
+42.676,
+37.746,
+44.445,
+39.389
+],
+"boyut_kb": 1101,
+"hafta_ici_18_ort": 0.077,
+"hafta_ici_04_ort": 0.032
+},
+"66_Yozgat": {
+"il": "66_Yozgat",
+"hucre": 2972,
+"olcum": 0,
+"yol": 10373,
+"merkez": [
+35.1947,
+39.8062
+],
+"kutu": [
+34.074,
+38.999,
+36.151,
+40.251
+],
+"boyut_kb": 1048,
+"hafta_ici_18_ort": 0.078,
+"hafta_ici_04_ort": 0.034
+},
+"67_Zonguldak": {
+"il": "67_Zonguldak",
+"hucre": 1962,
+"olcum": 0,
+"yol": 7506,
+"merkez": [
+31.7889,
+41.4542
+],
+"kutu": [
+31.251,
+41.004,
+32.283,
+41.581
+],
+"boyut_kb": 761,
+"hafta_ici_18_ort": 0.079,
+"hafta_ici_04_ort": 0.027
+},
+"68_Aksaray": {
+"il": "68_Aksaray",
+"hucre": 1978,
+"olcum": 0,
+"yol": 10181,
+"merkez": [
+34.0192,
+38.3615
+],
+"kutu": [
+33.184,
+37.966,
+34.47,
+39.032
+],
+"boyut_kb": 780,
+"hafta_ici_18_ort": 0.082,
+"hafta_ici_04_ort": 0.028
+},
+"69_Bayburt": {
+"il": "69_Bayburt",
+"hucre": 888,
+"olcum": 0,
+"yol": 2428,
+"merkez": [
+40.2264,
+40.2567
+],
+"kutu": [
+39.688,
+39.96,
+40.688,
+40.581
+],
+"boyut_kb": 302,
+"hafta_ici_18_ort": 0.074,
+"hafta_ici_04_ort": 0.032
+},
+"70_Karaman": {
+"il": "70_Karaman",
+"hucre": 1338,
+"olcum": 0,
+"yol": 5970,
+"merkez": [
+33.2281,
+37.1805
+],
+"kutu": [
+32.514,
+36.466,
+34.041,
+37.625
+],
+"boyut_kb": 529,
+"hafta_ici_18_ort": 0.077,
+"hafta_ici_04_ort": 0.031
+},
+"71_Kirikkale": {
+"il": "71_Kirikkale",
+"hucre": 1159,
+"olcum": 0,
+"yol": 6210,
+"merkez": [
+33.5138,
+39.8392
+],
+"kutu": [
+33.283,
+39.405,
+34.206,
+40.323
+],
+"boyut_kb": 481,
+"hafta_ici_18_ort": 0.081,
+"hafta_ici_04_ort": 0.033
+},
+"72_Batman": {
+"il": "72_Batman",
+"hucre": 1928,
+"olcum": 0,
+"yol": 9876,
+"merkez": [
+41.1383,
+37.8891
+],
+"kutu": [
+41.017,
+37.483,
+41.786,
+38.482
+],
+"boyut_kb": 806,
+"hafta_ici_18_ort": 0.08,
+"hafta_ici_04_ort": 0.031
+},
+"73_Sirnak": {
+"il": "73_Sirnak",
+"hucre": 1262,
+"olcum": 0,
+"yol": 4617,
+"merkez": [
+42.4786,
+37.2354
+],
+"kutu": [
+41.545,
+37.115,
+43.412,
+37.708
+],
+"boyut_kb": 465,
+"hafta_ici_18_ort": 0.078,
+"hafta_ici_04_ort": 0.033
+},
+"74_Bartin": {
+"il": "74_Bartin",
+"hucre": 1133,
+"olcum": 0,
+"yol": 3829,
+"merkez": [
+32.3273,
+41.6354
+],
+"kutu": [
+32.119,
+41.322,
+32.932,
+41.844
+],
+"boyut_kb": 408,
+"hafta_ici_18_ort": 0.069,
+"hafta_ici_04_ort": 0.023
+},
+"75_Ardahan": {
+"il": "75_Ardahan",
+"hucre": 894,
+"olcum": 0,
+"yol": 2369,
+"merkez": [
+42.6984,
+41.1081
+],
+"kutu": [
+42.369,
+40.696,
+43.314,
+41.586
+],
+"boyut_kb": 292,
+"hafta_ici_18_ort": 0.064,
+"hafta_ici_04_ort": 0.029
+},
+"76_Igdir": {
+"il": "76_Igdir",
+"hucre": 757,
+"olcum": 0,
+"yol": 2857,
+"merkez": [
+44.0387,
+39.9161
+],
+"kutu": [
+43.325,
+39.652,
+44.808,
+40.125
+],
+"boyut_kb": 274,
+"hafta_ici_18_ort": 0.072,
+"hafta_ici_04_ort": 0.028
+},
+"77_Yalova": {
+"il": "77_Yalova",
+"hucre": 509,
+"olcum": 0,
+"yol": 3039,
+"merkez": [
+29.2841,
+40.6357
+],
+"kutu": [
+28.801,
+40.46,
+29.559,
+40.757
+],
+"boyut_kb": 219,
+"hafta_ici_18_ort": 0.092,
+"hafta_ici_04_ort": 0.021
+},
+"78_Karabuk": {
+"il": "78_Karabuk",
+"hucre": 1519,
+"olcum": 0,
+"yol": 4600,
+"merkez": [
+32.6349,
+41.207
+],
+"kutu": [
+32.184,
+40.839,
+33.173,
+41.602
+],
+"boyut_kb": 540,
+"hafta_ici_18_ort": 0.072,
+"hafta_ici_04_ort": 0.029
+},
+"79_Kilis": {
+"il": "79_Kilis",
+"hucre": 916,
+"olcum": 0,
+"yol": 3974,
+"merkez": [
+37.1283,
+36.7081
+],
+"kutu": [
+36.7,
+36.637,
+37.557,
+37.016
+],
+"boyut_kb": 332,
+"hafta_ici_18_ort": 0.064,
+"hafta_ici_04_ort": 0.032
+},
+"80_Osmaniye": {
+"il": "80_Osmaniye",
+"hucre": 1570,
+"olcum": 0,
+"yol": 7846,
+"merkez": [
+36.2494,
+37.0706
+],
+"kutu": [
+35.898,
+36.944,
+36.689,
+37.73
+],
+"boyut_kb": 638,
+"hafta_ici_18_ort": 0.076,
+"hafta_ici_04_ort": 0.03
+},
+"81_Duzce": {
+"il": "81_Duzce",
+"hucre": 1339,
+"olcum": 0,
+"yol": 8637,
+"merkez": [
+31.1627,
+40.8444
+],
+"kutu": [
+30.822,
+40.685,
+31.833,
+41.114
+],
+"boyut_kb": 627,
+"hafta_ici_18_ort": 0.082,
+"hafta_ici_04_ort": 0.021
+}
+}

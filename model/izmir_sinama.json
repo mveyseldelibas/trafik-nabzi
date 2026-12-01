@@ -1,0 +1,152 @@
+{
+ "hepsi": {
+  "n": 12,
+  "pearson": -0.15681472355937517,
+  "spearman": 0.1366026613259775,
+  "MAE_kmsa": 11.942492743620216,
+  "yanlilik_kmsa": 11.847944384622332,
+  "yogunluk_hiz_spearman": -0.17162898474289487
+ },
+ "uclari_kesin": {
+  "n": 6,
+  "pearson": -0.2320570587096264,
+  "spearman": 0.17393131069573456,
+  "MAE_kmsa": 13.591531317370317,
+  "yanlilik_kmsa": 13.402434599374551,
+  "yogunluk_hiz_spearman": 0.49280538030458115
+ },
+ "satirlar": [
+  {
+   "guzergah": "Gaziemir Kavşağı → Zafer Payzın",
+   "saat": 8,
+   "olcum_hiz": 29.2,
+   "tahmin_hiz": 40.06576409912239,
+   "tahmin_yogunluk": 0.31222088584924323,
+   "olcum_n": 969,
+   "olcum_km": 14.6,
+   "yol_km": 14.58,
+   "yaklasik_uc": true
+  },
+  {
+   "guzergah": "Gaziemir Kavşağı → Zafer Payzın",
+   "saat": 9,
+   "olcum_hiz": 32.44444444444444,
+   "tahmin_hiz": 42.28001368331215,
+   "tahmin_yogunluk": 0.27130832856989207,
+   "olcum_n": 964,
+   "olcum_km": 14.6,
+   "yol_km": 14.58,
+   "yaklasik_uc": true
+  },
+  {
+   "guzergah": "Konak Pier → Marina Kavşağı",
+   "saat": 19,
+   "olcum_hiz": 27.857142857142858,
+   "tahmin_hiz": 32.71406216917686,
+   "tahmin_yogunluk": 0.31051999105637496,
+   "olcum_n": 966,
+   "olcum_km": 6.5,
+   "yol_km": 6.69,
+   "yaklasik_uc": false
+  },
+  {
+   "guzergah": "Liman C → Nilüfer Kavşağı",
+   "saat": 19,
+   "olcum_hiz": 36.85714285714285,
+   "tahmin_hiz": 40.317220562811954,
+   "tahmin_yogunluk": 0.3828035203303706,
+   "olcum_n": 966,
+   "olcum_km": 8.6,
+   "yol_km": 7.03,
+   "yaklasik_uc": true
+  },
+  {
+   "guzergah": "Marina Kavşağı → Konak Pier",
+   "saat": 8,
+   "olcum_hiz": 27.857142857142858,
+   "tahmin_hiz": 34.81121310641939,
+   "tahmin_yogunluk": 0.21476958560872378,
+   "olcum_n": 970,
+   "olcum_km": 6.5,
+   "yol_km": 6.69,
+   "yaklasik_uc": false
+  },
+  {
+   "guzergah": "Marina Kavşağı → Konak Pier",
+   "saat": 9,
+   "olcum_hiz": 35.45454545454546,
+   "tahmin_hiz": 34.88725530055817,
+   "tahmin_yogunluk": 0.20512298812351173,
+   "olcum_n": 964,
+   "olcum_km": 6.5,
+   "yol_km": 6.69,
+   "yaklasik_uc": false
+  },
+  {
+   "guzergah": "Nilüfer Kavşağı → Liman C",
+   "saat": 8,
+   "olcum_hiz": 34.4,
+   "tahmin_hiz": 43.7886212774494,
+   "tahmin_yogunluk": 0.37542811884282223,
+   "olcum_n": 970,
+   "olcum_km": 8.6,
+   "yol_km": 7.03,
+   "yaklasik_uc": true
+  },
+  {
+   "guzergah": "Nilüfer Kavşağı → Liman C",
+   "saat": 9,
+   "olcum_hiz": 30.352941176470587,
+   "tahmin_hiz": 43.907652944839754,
+   "tahmin_yogunluk": 0.349345895061026,
+   "olcum_n": 965,
+   "olcum_km": 8.6,
+   "yol_km": 7.03,
+   "yaklasik_uc": true
+  },
+  {
+   "guzergah": "Zafer Payzın → Gaziemir Kavşağı",
+   "saat": 19,
+   "olcum_hiz": 25.028571428571425,
+   "tahmin_hiz": 39.68455235831434,
+   "tahmin_yogunluk": 0.3345861438038782,
+   "olcum_n": 966,
+   "olcum_km": 14.6,
+   "yol_km": 14.58,
+   "yaklasik_uc": true
+  },
+  {
+   "guzergah": "Zafer Payzın → Çiğli Kavşağı",
+   "saat": 19,
+   "olcum_hiz": 30.000000000000004,
+   "tahmin_hiz": 48.23684467129626,
+   "tahmin_yogunluk": 0.30065981375021683,
+   "olcum_n": 966,
+   "olcum_km": 10.5,
+   "yol_km": 11.09,
+   "yaklasik_uc": false
+  },
+  {
+   "guzergah": "Çiğli Kavşağı → Zafer Payzın",
+   "saat": 8,
+   "olcum_hiz": 18.529411764705884,
+   "tahmin_hiz": 51.15087483199794,
+   "tahmin_yogunluk": 0.26910996381006036,
+   "olcum_n": 969,
+   "olcum_km": 10.5,
+   "yol_km": 11.09,
+   "yaklasik_uc": false
+  },
+  {
+   "guzergah": "Çiğli Kavşağı → Zafer Payzın",
+   "saat": 9,
+   "olcum_hiz": 34.078947368421055,
+   "tahmin_hiz": 52.391547818756806,
+   "tahmin_yogunluk": 0.23746632613938862,
+   "olcum_n": 964,
+   "olcum_km": 10.5,
+   "yol_km": 11.09,
+   "yaklasik_uc": false
+  }
+ ]
+}

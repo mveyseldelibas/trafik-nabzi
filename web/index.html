@@ -20,6 +20,7 @@
   .satir { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
   select, button { font: inherit; color: var(--ink); background: var(--chip); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
   button { cursor: pointer; } input[type=range] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+  button.hiz { font-size: 12px; padding: 3px 7px; }
   #saatY { font-weight: 700; min-width: 48px; font-variant-numeric: tabular-nums; }
   .kutu { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
   .kutu b.bas { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 4px; }
@@ -50,6 +51,7 @@
   <h1>Trafik Nabzı <small id="ilAd">İstanbul</small></h1>
   <p class="alt" id="altBaslik"></p>
   <div class="satir"><select id="il" aria-label="İl" style="flex:1"></select></div>
+  <p class="not" style="margin-top:0">Haritayı kaydırınca görünen iller kendiliğinden yüklenir.</p>
   <p class="not uyari" id="tahminNot" hidden></p>
 
   <div class="satir">
@@ -58,6 +60,7 @@
       <option value="0">Tipik hafta içi</option><option value="1">Tipik cumartesi</option><option value="2">Tipik pazar</option>
     </select>
     <button id="oynat" title="Saatleri oynat">▶</button>
+    <button class="hiz" data-s="8" title="Tipik hafta içi 08:00">08:00</button><button class="hiz" data-s="18" title="Tipik hafta içi 18:00">18:00</button>
   </div>
   <div class="satir"><input type="range" id="saat" min="0" max="23" value="18" aria-label="Saat"><span id="saatY">18:00</span></div>
   <div class="lej" id="lejYog"></div>
@@ -71,6 +74,8 @@
   <div class="kutu"><b class="bas">Katmanlar</b>
     <label class="k"><input type="checkbox" id="kYol" checked> Ana yollar (hücre değeriyle)</label>
     <label class="k"><input type="checkbox" id="kHuc"> Hücreler (~1,2 × 0,6 km)</label>
+    <div id="izmirOzel" hidden><label class="k"><input type="checkbox" id="kIzm" checked> İzmir ölçüm güzergâhları (belediye)</label>
+    <p class="not" id="izmirNot"></p></div>
     <div id="istOzel">
     <label class="k"><input type="checkbox" id="kOlay"> Son 30 günün olayları</label>
     <div class="lej" id="lejOlay"></div>
@@ -129,13 +134,16 @@ harita.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top
 // panel haritanın bir kısmını örter: şehri görünen alana ortala
 harita.setPadding(innerWidth <= 640 ? { bottom: Math.round(innerHeight * 0.55) } : { left: 360 });
 
-let HUC, Y, HIZ, OLAY, TIPIK, CANLI = null, oran = 1, dilim = 18, olayKuruldu = false;
+let HUC = null, Y, HIZ, OLAY, TIPIK, CANLI = null, oran = 1, dilim = 18, ISTA = [0, 0], G4 = null, IZM = null;
+const YUKLU = new Map();  // il → Promise<il verisi>; görünen iller birleştirilip tek kaynakta çizilir
 const yukle = (u, tip = "json") => fetch(u, { cache: tip === "canli" ? "no-store" : "default" }).then(r => r.ok ? (tip === "text" ? r.text() : r.json()) : null).catch(() => null);
 
-function sinifla(y) { if (y === 255) return -1; y = Math.min(1, y / 250 * oran); let i = 0; while (i < ESIK.length && y > ESIK[i]) i++; return i; }
+// "Şimdi" oranı yalnız İstanbul hücrelerine uygulanır (canlı indeks İstanbul'un)
+const oranH = h => h >= ISTA[0] && h < ISTA[1] ? oran : 1;
+function sinifla(y, o) { if (y === 255) return -1; y = Math.min(1, y / 250 * o); let i = 0; while (i < ESIK.length && y > ESIK[i]) i++; return i; }
 function boya() {
-  const grup = RENK.map(() => []);
-  for (let h = 0; h < HUC.gh.length; h++) { const k = sinifla(Y[h * 72 + dilim]); if (k >= 0) grup[k].push(h); }
+  if (!HUC) return; const grup = RENK.map(() => []);
+  for (let h = 0; h < HUC.gh.length; h++) { const k = sinifla(Y[h * 72 + dilim], oranH(h)); if (k >= 0) grup[k].push(h); }
   const ifade = ["match", ["get", "h"]]; grup.forEach((g, i) => { if (g.length) ifade.push(g, RENK[i]); }); ifade.push(GRI);
   harita.setPaintProperty("yol", "line-color", ifade); harita.setPaintProperty("hucre", "fill-color", ifade);
 }
@@ -146,13 +154,16 @@ function saatAyarla() {
     if (CANLI && tip != null) { oran = Math.min(2, Math.max(0.4, 1 + (CANLI.TI - tip) / Math.max(tip, 30))); const f = Math.round((oran - 1) * 100);
       $("modNot").innerHTML = `<b>Tahmin.</b> Şu an (${["hafta içi", "cumartesi", "pazar"][gt]} ${iki(sa)}:00) tipik gün, canlı indeks ${CANLI.TI} / tipik ${Math.round(tip)} oranıyla ` +
         (Math.max(CANLI.TI, tip) < 20 ? "ölçeklendi; şehir genelinde trafik akıcı." : Math.abs(f) < 5 ? "ölçeklendi; bugün tipik güne yakın." : `%${Math.abs(f)} ${f > 0 ? "daha yoğun" : "daha akıcı"} boyandı.`); }
-    else { oran = 1; $("modNot").innerHTML = "Canlı indeks şu an alınamadı: şu anki saatin <b>tipik</b> günü gösteriliyor."; } }
+    else { oran = 1; $("modNot").innerHTML = "Canlı indeks şu an alınamadı: şu anki saatin <b>tipik</b> günü gösteriliyor."; }
+    if (!IST()) $("modNot").innerHTML = `Şu anki saatin (${iki(sa)}:00) tipik günü, <b>model tahmini</b>. Canlı indeks yalnız İstanbul için var.`; }
   else { sl.disabled = false; oran = 1; const sa = +sl.value; dilim = +g * 24 + sa; $("saatY").textContent = iki(sa) + ":00";
     $("modNot").textContent = IST() ? "Ölçüm: İBB saatlik hız verisi, Eki–Kas 2024 ve Oca 2025 günlerinin medyanı (ölçüm olmayan birkaç dış hücrede model tahmini)."
       : "Model tahmini: bu ilde ölçüm yok; renkler İstanbul'da eğitilmiş modelden."; }
-  if (HUC) boya();
+  const sa = +sl.value; if (sa >= 21 || sa <= 5) $("modNot").innerHTML += ` <span class="uyari" style="display:block;margin-top:4px">${iki(sa)}:00 gece saati: bu saatte İstanbul ölçümünde de yolların çoğu yeşil. Yoğun saati görmek için <b>08:00</b> ya da <b>18:00</b>.</span>`;
+  boya();
 }
 $("gun").onchange = () => { durdur(); saatAyarla(); }; $("saat").oninput = saatAyarla;
+document.querySelectorAll("button.hiz").forEach(b => b.onclick = () => { durdur(); $("gun").value = "0"; $("saat").value = b.dataset.s; saatAyarla(); });
 let oyun = null; const durdur = () => { clearInterval(oyun); oyun = null; $("oynat").textContent = "▶"; };
 $("oynat").onclick = () => { if (oyun) return durdur(); if ($("gun").value === "s") $("gun").value = "0";
   $("oynat").textContent = "❚❚"; oyun = setInterval(() => { $("saat").value = (+$("saat").value + 1) % 24; saatAyarla(); }, 900); };
@@ -180,31 +191,73 @@ async function canliAl() {
 }
 
 const bos = { type: "FeatureCollection", features: [] };
-async function ilYukle(il) {
+// panel: haritanın ortasındaki il
+function panelAyarla(il) {
   IL = il; $("il").value = il; $("ilAd").textContent = ilAdi(il);
   const q = new URLSearchParams(location.search); q.set("il", il); history.replaceState(null, "", "?" + q);
   $("altBaslik").textContent = IST() ? "İBB açık verisinden saat saat trafik, canlı şehir indeksi ve kaza kayıtları." : "Açık veriyle model tahmini: saat saat tipik trafik.";
-  $("tahminNot").hidden = IST(); $("tahminNot").innerHTML = IST() ? "" : `<b>${ilAdi(il)}: model tahmini, ölçüm değil.</b> Bu ilde açık trafik ölçümü yok; renkler İstanbul'da eğitilen modelden geliyor ve İzmir sınamasında zayıf kaldı.`;
-  $("canli").hidden = !IST(); $("istOzel").hidden = !IST();
-  const sOpt = $("gun").querySelector('option[value="s"]'); sOpt.disabled = !IST(); if (!IST() && $("gun").value === "s") $("gun").value = "0";
-  const [h, yol] = await Promise.all([yukle(`veri/il/${il}/hucre.json`), yukle(`veri/il/${il}/yol.json`)]);
-  if (!h || !yol) { $("modNot").textContent = "Bu ilin verisi yüklenemedi."; return; }
-  HUC = h; Y = b64(h.y); HIZ = b64(h.hiz); KAY = b64(h.kaynak);
-  harita.getSource("hucre").setData({ type: "FeatureCollection", features: HUC.gh.map((g, i) => { const [a, b, c, d] = ghKutu(g);
-    return { type: "Feature", properties: { h: i }, geometry: { type: "Polygon", coordinates: [[[a, b], [c, b], [c, d], [a, d], [a, b]]] } }; }) });
-  const F = []; for (let k = 0; k < yol.h.length; k++) { const P = []; let x = 0, y = 0;
-    for (let j = yol.o[k]; j < yol.o[k + 1]; j++) { x += yol.c[2 * j]; y += yol.c[2 * j + 1]; P.push([x / 1e5, y / 1e5]); }
-    F.push({ type: "Feature", properties: { h: yol.h[k], s: yol.s[k] }, geometry: { type: "LineString", coordinates: P } }); }
-  harita.getSource("yol").setData({ type: "FeatureCollection", features: F });
-  for (const l of ["olay", "kara"]) harita.setLayoutProperty(l, "visibility", IST() && $(l === "olay" ? "kOlay" : "kKara").checked ? "visible" : "none");
-  const m = ILLER[il]; if (IST()) harita.jumpTo({ center: [28.98, 41.04], zoom: 10.3 }); else if (m) harita.jumpTo({ center: m.merkez, zoom: 11 });
-  pop.remove(); saatAyarla();
+  $("tahminNot").hidden = IST(); $("tahminNot").innerHTML = IST() ? "" : `<b>${ilAdi(il)}: model tahmini, ölçüm değil.</b> Bu ilde açık trafik ölçümü yok; renkler İstanbul'da eğitilen modelden geliyor ve İzmir sınamasında zayıf kaldı.` +
+    (il === "35_Izmir" ? " Mavi kesik çizgiler belediyenin <b>ölçtüğü</b> güzergâhlar; üstüne tıklayınca ölçülen hızla model yan yana." : "");
+  $("canli").hidden = !IST(); $("istOzel").hidden = !IST(); $("izmirOzel").hidden = il !== "35_Izmir";
+  saatAyarla();
+}
+function ilVeri(il) {
+  if (!YUKLU.has(il)) YUKLU.set(il, Promise.all([yukle(`veri/il/${il}/hucre.json`), yukle(`veri/il/${il}/yol.json`)]).then(([h, yol]) => {
+    if (!h || !yol) { YUKLU.delete(il); return null; }
+    const L = []; for (let k = 0; k < yol.h.length; k++) { const P = []; let x = 0, y = 0;
+      for (let j = yol.o[k]; j < yol.o[k + 1]; j++) { x += yol.c[2 * j]; y += yol.c[2 * j + 1]; P.push([x / 1e5, y / 1e5]); }
+      L.push({ h: yol.h[k], s: yol.s[k], P }); }
+    return { il, gh: h.gh, Y: b64(h.y), HIZ: b64(h.hiz), KAY: b64(h.kaynak), yol: L }; }));
+  return YUKLU.get(il);
+}
+let GOSTERILEN = "";
+function birlestir(V) {
+  const anahtar = V.map(v => v.il).join(","); if (anahtar === GOSTERILEN) return; GOSTERILEN = anahtar;
+  const n = V.reduce((t, v) => t + v.gh.length, 0), gh = [], hf = [], yf = [];
+  const y = new Uint8Array(n * 72), hz = new Uint8Array(n * 72), ky = new Uint8Array(n); let o = 0, ist = [0, 0];
+  for (const v of V) {
+    if (v.il === "34_Istanbul") ist = [o, o + v.gh.length];
+    y.set(v.Y, o * 72); hz.set(v.HIZ, o * 72); ky.set(v.KAY, o);
+    v.gh.forEach((g, i) => { gh.push(g); const [a, b, c, d] = ghKutu(g);
+      hf.push({ type: "Feature", properties: { h: o + i }, geometry: { type: "Polygon", coordinates: [[[a, b], [c, b], [c, d], [a, d], [a, b]]] } }); });
+    for (const l of v.yol) yf.push({ type: "Feature", properties: { h: l.h + o, s: l.s }, geometry: { type: "LineString", coordinates: l.P } });
+    o += v.gh.length; }
+  HUC = { gh }; Y = y; HIZ = hz; KAY = ky; ISTA = ist; pop.remove();
+  harita.getSource("hucre").setData({ type: "FeatureCollection", features: hf }); harita.getSource("yol").setData({ type: "FeatureCollection", features: yf });
+  boya();
+}
+// geohash kodu (kaydırınca hangi illerin göründüğünü bulmak için, g4.json ile)
+function ghKod(la, lo, n) { const A = [-90, 90], O = [-180, 180]; let cift = true, bit = 0, ch = 0, s = "";
+  while (s.length < n) { const r = cift ? O : A, v = cift ? lo : la, m = (r[0] + r[1]) / 2; if (v >= m) { ch = ch * 2 + 1; r[0] = m; } else { ch *= 2; r[1] = m; }
+    cift = !cift; if (++bit === 5) { s += B32[ch]; bit = 0; ch = 0; } } return s; }
+function gorunenIller() {
+  const b = harita.getBounds(), W = b.getWest(), E = b.getEast(), S = b.getSouth(), N = b.getNorth(), say = new Map();
+  for (let la = S; la < N + 0.08; la += 0.08) for (let lo = W; lo < E + 0.16; lo += 0.16) {
+    const i = G4.g4[ghKod(Math.min(la, N), Math.min(lo, E), 4)]; if (i != null) say.set(i, (say.get(i) || 0) + 1); }
+  const c = harita.getCenter(), m = G4.g4[ghKod(c.lat, c.lng, 4)];
+  return { merkez: m != null ? G4.iller[m] : null, iller: [...say].sort((x, y) => y[1] - x[1]).map(x => G4.iller[x[0]]) };
+}
+let sira = 0, gT = null;
+async function guncelle() {
+  if (!G4) return; const benim = ++sira, { merkez, iller } = gorunenIller();
+  let L = iller.slice(0, 5); if (merkez && !L.includes(merkez)) L = [merkez, ...L.slice(0, 4)];
+  if (merkez && merkez !== IL) panelAyarla(merkez);
+  if (!L.length) return;
+  const V = (await Promise.all(L.map(ilVeri))).filter(Boolean); if (benim !== sira) return;
+  V.sort((a, b) => a.il < b.il ? -1 : 1); birlestir(V);
+  for (const k of [...YUKLU.keys()]) if (YUKLU.size > 10 && !L.includes(k)) YUKLU.delete(k);
+}
+function ilSec(il) {
+  panelAyarla(il); const m = ILLER[il];
+  if (il === "34_Istanbul") harita.jumpTo({ center: [28.98, 41.04], zoom: 10.3 }); else if (m) harita.jumpTo({ center: m.merkez, zoom: 11 });
+  guncelle();
 }
 harita.on("load", async () => {
-  const [o, t, iller, mod] = await Promise.all([yukle("veri/olay.json"), yukle("veri/indeks.json"), yukle("veri/iller.json"), yukle("veri/model.json")]);
-  OLAY = o; TIPIK = t; ILLER = iller || {}; MODEL = mod;
+  const [o, t, iller, mod, g4, izm] = await Promise.all([yukle("veri/olay.json"), yukle("veri/indeks.json"), yukle("veri/iller.json"), yukle("veri/model.json"),
+    yukle("veri/g4.json"), yukle("veri/izmir_olcum.json")]);
+  OLAY = o; TIPIK = t; ILLER = iller || {}; MODEL = mod; G4 = g4; IZM = izm;
   $("il").innerHTML = Object.keys(ILLER).sort((a, b) => ilAdi(a).localeCompare(ilAdi(b), "tr")).map(k => `<option value="${k}">${ilAdi(k)}${k === "34_Istanbul" ? " (ölçüm)" : ""}</option>`).join("");
-  $("il").onchange = e => ilYukle(e.target.value);
+  $("il").onchange = e => ilSec(e.target.value);
   if (MODEL) document.querySelectorAll(".m").forEach(e => e.textContent = MODEL[e.dataset.k] ?? "…");
   harita.addSource("hucre", { type: "geojson", data: bos }); harita.addSource("yol", { type: "geojson", data: bos });
   const ilk = harita.getStyle().layers.find(l => l.type === "symbol")?.id;
@@ -224,32 +277,42 @@ harita.on("load", async () => {
     "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, ["*", 0.5, ["sqrt", ["get", "n"]]], 13, ["*", 1.6, ["sqrt", ["get", "n"]]], 16, ["*", 3.2, ["sqrt", ["get", "n"]]]] } }, "olay");
   $("olayNot").textContent = `Olaylar: ${o.nokta_donem[0]} – ${o.nokta_donem[1].slice(0, 10)}, ${N.lon.length.toLocaleString("tr")} kayıt (İBB her ay günceller). ` +
     `Kara nokta: ~150 m içinde en az ${o.kara_esik} kaza bildirimi, ${K.lon.length.toLocaleString("tr")} yer.`;
-  for (const [id, k] of [["kYol", "yol"], ["kHuc", "hucre"], ["kOlay", "olay"], ["kKara", "kara"]])
-    $(id).onchange = e => harita.setLayoutProperty(k, "visibility", e.target.checked && (IST() || k === "yol" || k === "hucre") ? "visible" : "none");
+  if (IZM) { harita.addSource("izmir", { type: "geojson", data: { type: "FeatureCollection", features: IZM.guzergah.map((g, i) => ({ type: "Feature", properties: { i },
+      geometry: { type: "LineString", coordinates: g.c } })) } });
+    harita.addLayer({ id: "izmirAlt", type: "line", source: "izmir", layout: { "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": 7, "line-offset": 5, "line-opacity": 0.9 } }, "kara");
+    harita.addLayer({ id: "izmir", type: "line", source: "izmir", paint: { "line-color": "#283593", "line-width": 3.5, "line-offset": 5, "line-dasharray": [2, 1.2] } }, "kara");
+    $("izmirNot").textContent = `${IZM.guzergah.length} güzergâh (4 cadde × 2 yön), ${IZM.donem}. Tıklayınca ölçülen hız ve model tahmini.`; }
+  for (const [id, ks] of [["kYol", ["yol"]], ["kHuc", ["hucre"]], ["kOlay", ["olay"]], ["kKara", ["kara"]], ["kIzm", ["izmir", "izmirAlt"]]])
+    $(id).onchange = e => ks.forEach(k => harita.getLayer(k) && harita.setLayoutProperty(k, "visibility", e.target.checked ? "visible" : "none"));
   if (!ILLER[IL]) IL = "34_Istanbul";
-  await ilYukle(IL); canliAl(); setInterval(canliAl, 10 * 60e3);
+  harita.on("moveend", () => { clearTimeout(gT); gT = setTimeout(guncelle, 250); });
+  ilSec(IL); canliAl(); setInterval(canliAl, 10 * 60e3);
   window.hazir = () => true;
 });
 
 // açılır pencereler
 const pop = new maplibregl.Popup({ closeButton: true, maxWidth: "290px" });
-function hucreMetin(h) { const y = Y[h * 72 + dilim], v = HIZ[h * 72 + dilim], t = KAY && KAY[h] === 1;
+function hucreMetin(h) { const y = Y[h * 72 + dilim], v = HIZ[h * 72 + dilim], t = KAY && KAY[h] === 1, oran = oranH(h);
   if (y === 255) return "Bu saat için yeterli ölçüm yok.";
   if (t) return `<b>Model tahmini</b> (ölçüm değil): hız ~${v} km/sa · yoğunluk %${Math.round(Math.min(1, y / 250 * oran) * 100)}<br><span class="not">Hücre ${HUC.gh[h]}. İstanbul'da eğitilen modelden; İzmir sınamasında zayıf kaldı.</span>`;
   return `Medyan hız <b>${v} km/sa</b> · yoğunluk %${Math.round(Math.min(1, y / 250 * oran) * 100)}${oran !== 1 ? " (tahmin)" : ""}<br><span class="not">Hücre ${HUC.gh[h]}: içindeki bütün ana yollar bu değeri alır.</span>`; }
 harita.on("click", e => {
-  const f = harita.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ["olay", "kara", "yol", "hucre"].filter(l => harita.getLayer(l)) })[0];
+  const f = harita.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ["olay", "kara", "izmir", "yol", "hucre"].filter(l => harita.getLayer(l)) })[0];
   if (!f) return; let m;
   if (f.layer.id === "olay") { const N = OLAY.nokta, i = f.properties.i, sr = N.serit[i], alt = OLAY.alt_ad[N.alt[i]];
     m = `<b style="color:${OLAY_RENK[N.tur[i]]}">●</b> <b>${OLAY.tur_ad[N.tur[i]]}${alt ? " (" + alt + ")" : ""}</b><br>${kacis(N.baslik[i])}<br><span class="not">${N.zaman[i]}` +
       (N.sure_dk[i] >= 0 ? ` · ${N.sure_dk[i]} dk sürdü` : "") + (sr > 0 && sr < 5 ? ` · ${sr} şerit kapandı` : sr === 5 ? " · yol kapandı" : "") + `<br>Kaynak: İBB UYM duyurusu</span>`; }
+  else if (f.layer.id === "izmir") { const g = IZM.guzergah[f.properties.i];
+    m = `<b>İzmir ölçümü: ${kacis(g.bas)} → ${kacis(g.bit)}</b> (${g.km} km)<br>` + Object.entries(g.olcum).map(([z, o]) =>
+      `${z}: ölçülen <b>${o.hiz} km/sa</b> · model ${o.model_hiz} km/sa`).join("<br>") +
+      `<br><span class="not">Belediye ölçümü, uçtan uca seyahat hızı (ışıklar dahil); ${IZM.donem}. ${g.yaklasik_uc ? "Uç noktalardan biri yaklaşık. " : ""}Kaynak: ${kacis(IZM.kaynak)}</span>`; }
   else if (f.layer.id === "kara") { const K = OLAY.kara, i = f.properties.i;
     m = `<b>Kaza kara noktası: ${K.n[i]} bildirim</b><br>${kacis(K.yer[i])}<br><span class="not">${OLAY.kara_donem[0]} – ${OLAY.kara_donem[1]} · yaralanmalı ${K.yarali[i]}, zincirleme ${K.zincir[i]}, ` +
       `can kaybı ${K.olum[i]} · en sık saat ${iki(K.en_sik_saat[i])}:00<br>Sayımdır, risk oranı değil.</span>`; }
   else m = (f.layer.id === "yol" ? `<b>Ana yol</b> (OSM: ${["otoyol", "ana arter", "birincil", "ikincil", "otoyol bağlantısı", "arter bağlantısı", "birincil bağlantı", "ikincil bağlantı"][f.properties.s]})<br>` : "<b>Ölçüm hücresi</b><br>") + hucreMetin(f.properties.h);
   pop.setLngLat(e.lngLat).setHTML(m).addTo(harita);
 });
-for (const l of ["olay", "kara", "yol"]) { harita.on("mouseenter", l, () => harita.getCanvas().style.cursor = "pointer"); harita.on("mouseleave", l, () => harita.getCanvas().style.cursor = ""); }
+for (const l of ["olay", "kara", "yol", "izmir"]) { harita.on("mouseenter", l, () => harita.getCanvas().style.cursor = "pointer"); harita.on("mouseleave", l, () => harita.getCanvas().style.cursor = ""); }
 </script>
 </body>
 </html>

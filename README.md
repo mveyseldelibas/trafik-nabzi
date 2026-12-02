@@ -48,6 +48,12 @@ Saatlik yoğunluk verisi İBB'de Ocak 2025'ten sonra güncellenmedi; bu yüzden 
 
 İzmir ölçümü: İzmir Büyükşehir Belediyesi Açık Veri, "Ana Arterler Günlük Hız ve Süre Verileri" (İzmir Açık Veri Lisansı).
 Güzergâh uç noktaları OSM'den; ikisi yaklaşık (Nilüfer ve Gaziemir kavşakları adıyla bulunamadı). Ayrıntı: `model/sinama.json`, `model/izmir_sinama.json`.
+Bu 8 güzergâh haritada ayrı bir katman olarak da var (mavi kesik çizgi): tıklayınca ölçülen hız ile model tahmini yan yana görünür.
+
+Saat saat bakınca model İstanbul'da dengeli: görmediği bloklarda her saatin ortalama yoğunluğunu tutturuyor (hafta içi 18:00 ölçüm 0,249, model 0,243;
+23:00 ölçüm 0,071, model 0,073). Gece saatlerinde bütün illerin yeşil görünmesi bu yüzden beklenen bir şey: İstanbul ölçümünde de 23:00'te yolların %80'i "akıcı".
+Model en uç sıkışıklığı ise bastırıyor: İstanbul ölçümünde hafta içi 18:00'de hücrelerin ~%20'si "çok yoğun/tıkalı", görmediği bloklardaki model tahmininde ~%8.
+Tahmin dağılımını ölçüme eşlemek kırmızıları geri getiriyor ama ayrık blok sınamasında yoğunluk R²'sini 0,53'ten 0,28'e düşürdüğü için yapılmadı.
 
 Okuma: İstanbul içinde, görmediği bölgelerde bile ana örüntüyü (merkez/çevre, saat eğrisi, hız düzeyi) iyi yakalıyor.
 İzmir'de ise güzergâhları sıralayamadı ve hızı yüksek tahmin etti; ölçüm türü de farklı (İzmir'de uçtan uca seyahat hızı, ışıklar dahil;
@@ -66,11 +72,11 @@ O bilgisayar kapalıyken "Şimdi" seçeneği şu anki saatin tipik gününü gö
 İl başına harita dosyaları (`web/veri/il/`, ~97 MB) ve eğitilmiş model dosyaları bu depoda yok; Space'te duruyor
 (https://huggingface.co/spaces/mvdelibas/trafik-nabzi/tree/main/veri/il). Aşağıdaki betiklerle yeniden üretilebilir.
 
-- `web/`: statik sayfa (MapLibre GL, OpenFreeMap altlığı) ve `web/veri/` dosyaları. Herhangi bir statik sunucuyla açılır: `python -m http.server -d web`
+- `web/`: statik sayfa (haritayı kaydırınca görünen iller kendiliğinden yüklenir) (MapLibre GL, OpenFreeMap altlığı) ve `web/veri/` dosyaları. Herhangi bir statik sunucuyla açılır: `python -m http.server -d web`
 - `kod/hazirla_saatlik.py`: İBB saatlik CSV'lerinden gün türü × saat özeti
 - `kod/olay_hazirla.py`: UYM duyurularından olaylar, kara noktalar ve tipik indeks
 - `kod/web_veri.py`: İstanbul olay ve indeks dosyaları; `TN_KAYNAK` ortam değişkeni girdi kökünü gösterir
-- `kod/turkiye/`: `oznitelik.py` (81 il hücre öznitelikleri) → `egit.py` (model + İstanbul sınaması) → `izmir_sina.py` (dış sınama) → `tahmin.py` (il dosyaları) → `ozet_yaz.py`
+- `kod/turkiye/`: `oznitelik.py` (81 il hücre öznitelikleri) → `egit.py` (model + İstanbul sınaması) → `izmir_sina.py` (dış sınama ve `web/veri/izmir_olcum.json`) → `tahmin.py` (il dosyaları) → `g4_dizin.py` (kaydırınca il yükleme dizini, `web/veri/g4.json`) → `ozet_yaz.py`
 
 ## Kaynaklar ve lisans
 

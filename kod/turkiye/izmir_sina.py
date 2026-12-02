@@ -46,7 +46,7 @@ O["tarih"] = pd.to_datetime(O.tarih.astype(float), unit="D", origin="1899-12-30"
 O["hiz"] = pd.to_numeric(O.hiz, errors="coerce"); O["sure"] = pd.to_numeric(O.sure, errors="coerce")
 O = O[(O.tarih >= "2023-01-01") & (O.tarih.dt.dayofweek < 5) & O.hiz.between(3, 130)]
 O["saat_d"] = O.dk // 60; O["km"] = O.hiz * O.sure / 60
-olc = O.groupby(["bas", "bit", "saat_d"]).agg(hiz=("hiz", "median"), n=("hiz", "size"), km=("km", "median")).reset_index()
+olc = O.groupby(["bas", "bit", "saat_d"]).agg(hiz=("hiz", "median"), n=("hiz", "size"), km=("km", "median"), dk_ort=("dk", "median")).reset_index()
 
 X = pd.read_parquet(K / "veri/oznitelik/35_Izmir.parquet").set_index("gh")
 mh = joblib.load(K / "model/hiz_medyan.joblib"); my = joblib.load(K / "model/yogunluk.joblib")
@@ -55,7 +55,7 @@ def tahmin(m, X, gt, sa):
     for c in m["log"]: Z[c] = np.log1p(Z[c].clip(lower=0))
     Z["gun_turu"] = gt; Z["saat"] = sa; return pd.Series(m["model"].predict(Z), index=X.index)
 
-sonuc = []
+sonuc = []; harita = []  # harita: sayfadaki "İzmir ölçüm güzergâhları" katmanı (web/veri/izmir_olcum.json)
 for (bas, bit), g in olc.groupby(["bas", "bit"]):
     a, b = en_yakin(*UC[bas]), en_yakin(*UC[bit])
     dist, pred = dijkstra(W, indices=a, return_predecessors=True); yol = [b]
@@ -63,10 +63,13 @@ for (bas, bit), g in olc.groupby(["bas", "bit"]):
     yol = yol[::-1]; e = [kenar[(p, q)] for p, q in zip(yol[:-1], yol[1:])]
     orta = (dll[u[e]] + dll[v[e]]) / 2; gh = geohash(orta[:, 1].copy(), orta[:, 0].copy())
     uz = pd.Series(L[e]).groupby(gh).sum()
+    harita.append({"bas": bas, "bit": bit, "yaklasik_uc": bas in YAKLASIK or bit in YAKLASIK, "km": round(dist[b] / 1000, 2),
+                   "c": np.round(dll[yol], 5).tolist(), "olcum": {}})
     for _, o in g.iterrows():
         vh = tahmin(mh, X.loc[uz.index.intersection(X.index)], 0, int(o.saat_d)).clip(5, 120)
         yh = tahmin(my, X.loc[uz.index.intersection(X.index)], 0, int(o.saat_d)).clip(0, 1)
         w = uz.loc[vh.index]; v_tah = w.sum() / (w / vh).sum()
+        harita[-1]["olcum"][f"{int(o.dk_ort) // 60:02d}:{int(o.dk_ort) % 60:02d}"] = {"hiz": round(float(o.hiz), 1), "n": int(o.n), "model_hiz": round(float(v_tah), 1)}
         sonuc.append({"guzergah": f"{bas} → {bit}", "saat": int(o.saat_d), "olcum_hiz": float(o.hiz), "tahmin_hiz": float(v_tah),
                       "tahmin_yogunluk": float((yh * w).sum() / w.sum()), "olcum_n": int(o.n), "olcum_km": round(float(o.km), 2),
                       "yol_km": round(dist[b] / 1000, 2), "yaklasik_uc": bas in YAKLASIK or bit in YAKLASIK})
@@ -77,4 +80,6 @@ def ozet(d):
             "yogunluk_hiz_spearman": float(d.olcum_hiz.rank().corr((-d.tahmin_yogunluk).rank()))}
 R = {"hepsi": ozet(S), "uclari_kesin": ozet(S[~S.yaklasik_uc]), "satirlar": sonuc}
 print(json.dumps({k: v for k, v in R.items() if k != "satirlar"}, ensure_ascii=False, indent=1))
+(K / "web/veri/izmir_olcum.json").write_text(json.dumps({"kaynak": "İzmir Büyükşehir Belediyesi Açık Veri, Ana Arterler Günlük Hız ve Süre Verileri (İzmir Açık Veri Lisansı)",
+    "donem": f"{O.tarih.min():%Y-%m} – {O.tarih.max():%Y-%m}, iş günleri, medyan", "guzergah": harita}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (K / "model/izmir_sinama.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
